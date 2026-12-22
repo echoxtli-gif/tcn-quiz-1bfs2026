@@ -622,7 +622,7 @@ img,svg{display:block;}
         <div class="cta-block">
           <h3 class="cta-title">Ready to build your next business?</h3>
           <p class="cta-sub">Talk to the MENAT team about eligibility, the model and onboarding — the official Backstage form takes just a minute.</p>
-          <a class="btn btn-red lead-link" href="#" target="_blank" rel="noopener">Become a Creator Network Now
+          <a class="btn btn-red lead-link" href="https://live-backstage.tiktok.com/creator-networks/contact-us?lang=ar&amp;utm_channel=event&amp;utm_region=MENA&amp;utm_event_form=offline_event&amp;utm_event_id=1BillionSummit2026" rel="noopener">Become a Creator Network Now
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
           <p class="cta-fine">Eligibility requirements, incentive programs and available support may vary by market. Terms and conditions apply.</p>
@@ -1416,10 +1416,20 @@ function init() {
   const retake2 = $('#btnRetake2');
   if (retake2) retake2.addEventListener('click', startQuiz);
 
-  // External official CTA: best-effort capture of quiz answers before navigating.
+  // External official CTA. The quiz is typically opened inside Feishu/Lark and
+  // other in-app WebViews, which silently drop target="_blank" popups (the tap
+  // appears dead). Always navigate the CURRENT WebView to the exact UTM URL.
   $$('.lead-link').forEach(a => {
-    a.href = LEAD_URL;
-    a.addEventListener('click', beaconPayload);
+    a.setAttribute('href', LEAD_URL);
+    a.removeAttribute('target');
+    a.addEventListener('click', (ev) => {
+      beaconPayload(); // queue best-effort result capture before navigating
+      ev.preventDefault();
+      setTimeout(() => {
+        try { window.location.assign(LEAD_URL); }
+        catch (_) { window.location.href = LEAD_URL; }
+      }, 0);
+    });
   });
 
   // Keyboard: 1-4 / A-D for knowledge answers; Enter advances after reveal.
