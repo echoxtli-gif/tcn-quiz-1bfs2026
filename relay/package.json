@@ -1,0 +1,15 @@
+{
+  "name": "tcn-quiz-collector-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free Node 20 relay that writes TCN Quiz 1BFS 2026 responses into a Feishu/Lark Base via the anonymous share form or OpenAPI.",
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED"
+}
