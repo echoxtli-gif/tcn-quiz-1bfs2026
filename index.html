@@ -1418,18 +1418,16 @@ function init() {
 
   // External official CTA. The quiz is typically opened inside Feishu/Lark and
   // other in-app WebViews, which silently drop target="_blank" popups (the tap
-  // appears dead). Always navigate the CURRENT WebView to the exact UTM URL.
+  // appears dead). Keep the anchor as a plain SAME-VIEW link whose href already
+  // contains the exact UTM. We only queue the best-effort beacon and then let the
+  // native anchor navigation happen inside the direct user gesture: do NOT
+  // preventDefault or defer location.assign, because some in-app WebViews drop
+  // programmatic navigations that leave the gesture stack. The static href also
+  // guarantees the jump even if this script fails.
   $$('.lead-link').forEach(a => {
     a.setAttribute('href', LEAD_URL);
     a.removeAttribute('target');
-    a.addEventListener('click', (ev) => {
-      beaconPayload(); // queue best-effort result capture before navigating
-      ev.preventDefault();
-      setTimeout(() => {
-        try { window.location.assign(LEAD_URL); }
-        catch (_) { window.location.href = LEAD_URL; }
-      }, 0);
-    });
+    a.addEventListener('click', () => { try { beaconPayload(); } catch (_) {} });
   });
 
   // Keyboard: 1-4 / A-D for knowledge answers; Enter advances after reveal.
