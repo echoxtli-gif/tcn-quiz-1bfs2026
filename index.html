@@ -705,10 +705,10 @@ img,svg{display:block;}
 const LEAD_URL = 'https://live-backstage.tiktok.com/creator-networks/contact-us?lang=ar&utm_channel=event&utm_region=MENA&utm_event_form=offline_event&utm_event_id=1BillionSummit2026';
 
 /* Public relay for the static GitHub Pages build.
-   Filled with the deployed public collector URL (same contract as relay/server.js).
-   Empty => fall back to same-origin /api/submit (Miaoda full-stack / self-host)
-   and then the internal relay. */
-const PUBLIC_RELAY_URL = '__PUBLIC_RELAY_URL__';
+   Deployed public collector (TRAE FunctionWeb, public access) with the same
+   contract as relay/server.js; verified end-to-end with Base read-back.
+   Empty => fall back to same-origin /api/submit and then the relay below. */
+const PUBLIC_RELAY_URL = 'https://37ra5ihzzlr90iaf1oh.traesite.bytedance.net/api/submit';
 const RELAY_FALLBACK = 'https://37ra5ihzzlr90iaf1oh.traesite.bytedance.net/api/submit';
 
 function endpointList() {
