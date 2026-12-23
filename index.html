@@ -515,9 +515,9 @@ img,svg{display:block;}
                 <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C30 3 74 2 117 7" fill="none" stroke="#25f4ee" stroke-width="5" stroke-linecap="round"/></svg>
               </span></span>
             </h1>
-            <p class="start-sub">Ten quick questions to understand what a TikTok LIVE Creator Network is, how TikTok LIVE supports it, and where your business stands.</p>
+            <p class="start-sub">Nine quick questions to understand what a TikTok LIVE Creator Network is, how TikTok LIVE supports it, and where your business stands.</p>
             <div class="start-meta">
-              <span class="chip"><span class="dot"></span>10 questions · ~3 min</span>
+              <span class="chip"><span class="dot"></span>9 questions · ~3 min</span>
             </div>
             <div class="pulse">
               <button class="btn btn-cyan" id="btnStart" type="button">Touch to start
@@ -529,12 +529,12 @@ img,svg{display:block;}
         </div>
       </section>
 
-      <!-- ============ 2. QUIZ (10 fixed questions) ============ -->
+      <!-- ============ 2. QUIZ (9 fixed questions) ============ -->
       <section class="view" id="view-quiz" aria-label="Quiz question">
         <div class="quiz-top">
           <div class="badges">
             <span class="badge badge-red">TCN Quiz</span>
-            <span class="badge badge-cyan" id="qCount">Question 1 of 10</span>
+            <span class="badge badge-cyan" id="qCount">Question 1 of 9</span>
           </div>
           <div class="dots" id="dots" role="progressbar" aria-label="Question progress"></div>
           <div class="q-stage" id="qStage">
@@ -567,7 +567,7 @@ img,svg{display:block;}
         <div class="result-wrap">
           <span class="badge badge-red">TCN Quiz</span>
           <div class="score-label">Your score</div>
-          <div class="score-big"><span class="num" id="scoreNum">0</span><span class="total" id="scoreTotal">/10</span></div>
+          <div class="score-big"><span class="num" id="scoreNum">0</span><span class="total" id="scoreTotal">/9</span></div>
           <div class="score-dots" id="scoreDots"></div>
           <div class="rank-pill" id="rankTitle">TCN Explorer</div>
           <p class="rank-msg" id="rankMsg"></p>
@@ -648,7 +648,7 @@ img,svg{display:block;}
 <script>
 'use strict';
 /* ============================================================================
-   CONTENT CONFIG — fixed 10 questions, same order for everyone
+   CONTENT CONFIG — fixed 9 questions, same order for everyone
    ============================================================================ */
 
 /* Official registration URL — UTM kept byte-for-byte, do not modify. */
@@ -684,9 +684,9 @@ const CONFIG = {
 };
 
 /* ----------------------------------------------------------------------------
-   Fixed 10-question flow.
+   Fixed 9-question flow.
    kind:
-     'knowledge' -> timed, scored, immediate feedback (5 questions => /5)
+     'knowledge' -> timed, scored, immediate feedback (4 questions => /4)
      'rating'    -> 1-5 scale survey field
      'single'    -> single-choice survey field (no score), optional other
      'multi'     -> multi-choice survey field
@@ -745,16 +745,6 @@ const QUESTIONS = [
     ],
     answer: 0,
     explain: 'A TCN is a professional business that recruits, manages and develops LIVE creators, supporting their long-term growth while building its own business.'
-  },
-  {
-    id: 'stat33',
-    kind: 'knowledge',
-    scored: true,
-    kicker: 'The MENAT opportunity',
-    q: 'What share of total LIVE earnings in MENAT comes from Creator Networks?',
-    options: ['33%', '2%', '10%', '60%'],
-    answer: 0,
-    explain: 'Networks contribute 33% of total LIVE earnings in MENAT. Yet only 2% of LIVE creators are currently managed by networks — that gap is the opportunity.'
   },
   {
     id: 'networks2000',
@@ -822,12 +812,12 @@ const QUESTIONS = [
   }
 ];
 
-/* All 10 questions count toward the score: the 5 timed knowledge questions
+/* All 9 questions count toward the score: the 4 timed knowledge questions
    score by correctness, and the 5 survey questions score once answered. */
-const SCORED_TOTAL = QUESTIONS.length; // 10
+const SCORED_TOTAL = QUESTIONS.length; // 9
 
 const RANKS = [
-  { min: 10, title: 'TCN Legend', short: 'Legend', msg: 'Perfect score. You already speak the language of Creator Networks — now turn it into a real business.' },
+  { min: 9, title: 'TCN Legend', short: 'Legend', msg: 'Perfect score. You already speak the language of Creator Networks — now turn it into a real business.' },
   { min: 8, title: 'TCN Pro', short: 'Pro', msg: 'Strong grasp of the model. A quick conversation with our local MENAT team will close the remaining gaps.' },
   { min: 6, title: 'Rising Partner', short: 'Rising', msg: 'You understand the basics. The benefits and next steps below show how the model works in practice.' },
   { min: 4, title: 'Warming Up', short: 'Warm-up', msg: 'You know LIVE — now see how networks turn creator talent into a scalable, shared-growth business.' },
@@ -1259,7 +1249,7 @@ function isSurveyAnswered(q) {
   return false;
 }
 
-/* Final 10-point score computed from source state (not incremental counters):
+/* Final 9-point score computed from source state (not incremental counters):
    each correct knowledge answer = 1, each answered survey question = 1. */
 function computeScore() {
   let n = 0;
